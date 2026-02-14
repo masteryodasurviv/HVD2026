@@ -1,0 +1,160 @@
+body {
+  margin: 0;
+  background: black;
+  font-family: Arial, sans-serif;
+}
+
+
+/* Hearts stay behind everything */
+#hearts-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: none; /* hidden initially */
+}
+
+/* Floating heart */
+.heart {
+  position: absolute;
+  animation: floatUp 4s linear forwards;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-800px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Gallery layout */
+.gallery {
+  position: relative;
+  z-index: 1; /* above hearts */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 60px;
+}
+
+.box {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(255, 0, 100, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.box:hover {
+  transform: scale(1.05);
+}
+
+.box img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Modal background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  padding-top: 50px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* Enlarged image */
+.modal-content {
+  display: block;
+  margin: auto;
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 15px;
+  animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Valentine Text */
+.valentine-text {
+  position: relative;
+  z-index: 2; /* Above hearts AND gallery */
+  text-align: center;
+  padding: 40px 80px;
+  color: palevioletred;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.valentine-text h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.valentine-text p {
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Hide content initially */
+#hiddenContent {
+  display: none;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* Reveal Button */
+.reveal-container {
+  text-align: center;
+  margin-top: 40px;
+  z-index: 2;
+  position: relative;
+}
+
+#revealBtn {
+  padding: 15px 40px;
+  font-size: 20px;
+  font-family: "Times New Roman", Times, serif;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+  transition: all 0.3s ease;
+}
+
+#revealBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(255, 77, 109, 0.9);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
